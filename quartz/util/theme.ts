@@ -89,12 +89,11 @@ function formatFontSpecification(
 }
 
 export function googleFontHref(theme: Theme) {
-  const { header, body, code } = theme.typography
+  const { header, code } = theme.typography
   const headerFont = formatFontSpecification("header", header)
-  const bodyFont = formatFontSpecification("body", body)
   const codeFont = formatFontSpecification("code", code)
 
-  return `https://fonts.googleapis.com/css2?family=${headerFont}&family=Macondo&family=${bodyFont}&family=${codeFont}&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap`
+  return `https://fonts.googleapis.com/css2?family=${headerFont}&family=Macondo&family=${codeFont}&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap`
 }
 
 export function googleFontSubsetHref(theme: Theme, text: string) {

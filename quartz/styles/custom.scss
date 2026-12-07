@@ -2,6 +2,14 @@
 @use "./variables.scss" as *;
 @use "sass:map";
 
+@font-face {
+  font-family: "Rosart";
+  src: url("/static/font/Rosart-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 /* ========================================================================
    Layout & Page Structure

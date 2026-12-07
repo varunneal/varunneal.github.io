@@ -25,7 +25,7 @@ const config: QuartzConfig = {
       cdnCaching: true,
       typography: {
         header: "Kumbh Sans",
-        body: "Jacques Francois",
+        body: "Rosart",
         code: "IBM Plex Mono",
       },
       colors: {

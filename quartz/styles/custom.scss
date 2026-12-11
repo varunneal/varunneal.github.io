@@ -35,6 +35,14 @@ body[data-slug="index"] .page {
   max-width: calc(#{map.get($breakpoints, desktop)} + 50px);
 }
 
+body[data-slug="index"] .center > hr {
+  margin: 1.75rem 0;
+
+  &:after {
+    display: none;
+  }
+}
+
 /* Center tables within their scrollable containers */
 .table-container > table {
   margin-inline: auto;

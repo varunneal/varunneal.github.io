@@ -2,7 +2,6 @@
 title: welcome
 ---
 
-I'm Varun. I am a Machine Learning researcher and engineer.
+I'm Varun. Lately I've been exploring LLM architecture, thinking about speculative philosophy, and doing RL research at [Baseten](https://labs.baseten.co/). Previously, I've thought about optimizers and competed in the [Modded NanoGPT](https://github.com/KellerJordan/modded-nanogpt/) speedrun.
 
-I invite you to read some of my [essays](essays/), explore my [[Projects|past projects]], or connect with me on my socials below.
-
+I invite you to read some of my [essays](essays/) or connect with me via [twitter](https://x.com/varunneal/), [linkedin](https://www.linkedin.com/in/varun-n-sri/), or [email](mailto:varun.neal@berkeley.edu).

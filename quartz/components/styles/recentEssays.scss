@@ -1,0 +1,70 @@
+.recent-essays {
+  margin-top: 0.5rem;
+
+  .recent-essays-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+
+    .see-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      font-family: var(--headerFont);
+      font-weight: 500;
+      font-size: 1.12rem;
+      background-color: transparent;
+      padding: 0 1.25rem 0 0;
+
+      .see-all-arrow {
+        height: 0.62em;
+        width: auto;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  ul.section-ul {
+    list-style: none;
+    margin-top: 0;
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: fit-content(8em) 1fr;
+  }
+
+  li.section-li {
+    margin-bottom: 1rem;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+
+    & > .section {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+
+      & > .meta {
+        margin: 0 1.5em 0 0;
+        opacity: 0.6;
+        white-space: nowrap;
+      }
+
+      & > .desc > h3 {
+        margin: 0;
+        font-size: 1.12rem;
+
+        & > a {
+          background-color: transparent;
+        }
+      }
+    }
+
+    &:not([data-article-type="technical"]) > .section > .desc > h3 > a {
+      --link-color: var(--dark);
+    }
+  }
+}

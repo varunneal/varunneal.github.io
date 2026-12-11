@@ -106,8 +106,42 @@ async function _navigate(url: URL, isBack: boolean = false) {
     window.scrollTo({ top: 0, behavior: "instant" })
   }
 
+  const oldCenter = document.querySelector("#quartz-body > .center") as HTMLElement | null
+  const oldCenterLeft = oldCenter ? oldCenter.getBoundingClientRect().left : null
+
   // morph body
-  micromorph(document.body, html.body)
+  await micromorph(document.body, html.body)
+
+  if (
+    oldCenterLeft !== null &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const newCenter = document.querySelector("#quartz-body > .center") as HTMLElement | null
+    if (newCenter) {
+      const dx = oldCenterLeft - newCenter.getBoundingClientRect().left
+      if (Math.abs(dx) > 1) {
+        const nudge = Math.sign(dx) * Math.min(Math.abs(dx), 14)
+        const targets = [
+          ...newCenter.querySelectorAll<HTMLElement>(":scope > .page-header > .popover-hint"),
+          ...newCenter.querySelectorAll<HTMLElement>(":scope > :not(.page-header)"),
+          ...document.querySelectorAll<HTMLElement>("#quartz-body > footer"),
+        ]
+        for (const el of targets) {
+          el.getAnimations().forEach((anim) => anim.cancel())
+          el.animate(
+            [
+              { transform: `translateX(${nudge}px)`, opacity: 0 },
+              { transform: "translateX(0)", opacity: 1 },
+            ],
+            {
+              duration: 220,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            },
+          )
+        }
+      }
+    }
+  }
 
   // scroll again after morphing to ensure we're at the top
   if (!isBack) {

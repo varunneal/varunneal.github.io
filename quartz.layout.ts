@@ -7,8 +7,7 @@ import {FileTrieNode} from "./quartz/util/fileTrie";
 function navOrder(a: FileTrieNode, b: FileTrieNode): number {
     // sorted ascending
      const ORDER: Record<string, number>  = {
-        'projects': 0,
-        'essays': 1
+        'essays': 0
      }
 
     const rA = ORDER[a.displayName.toLowerCase()] ?? 100
@@ -47,14 +46,7 @@ export const sharedPageComponents: SharedLayout = {
         // }),
     ],
     footer: Component.Footer({
-        links: {
-            // Resume: "https://varunneal.github.io/resume.pdf",
-            Github: "https://github.com/varunneal",
-            LinkedIn: "https://www.linkedin.com/in/varun-n-sri/",
-            // Spotify: "https://open.spotify.com/user/varun2k",
-            Twitter: "https://x.com/varunneal/",
-            Email: "mailto:varun.neal@berkeley.edu"
-        },
+        links: {},
     }),
 }
 
@@ -70,9 +62,13 @@ export const defaultContentPageLayout: PageLayout = {
         //     ],
         // }),
         Component.ContentMeta({
-            showReadingTime: false
+            showReadingTime: false,
+            hideOnRoot: true,
         }),
         Component.TagList(),
+    ],
+    afterBody: [
+        Component.RecentEssays(),
     ],
     right: [
         // Component.Graph(),

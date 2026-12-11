@@ -51,7 +51,7 @@ export default ((userOpts?: Options) => {
             href={resolveRelative(fileData.slug!, "essays/" as SimpleSlug)}
             class="internal see-all"
           >
-            see all
+            See all
             <svg
               aria-hidden="true"
               class="see-all-arrow"
